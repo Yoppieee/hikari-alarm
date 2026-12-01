@@ -1,11 +1,11 @@
 起床(自動)
-2026-12-01T04:35:00+09:00,2026-12-01T04:45:00+09:00
-2026-12-01T04:25:00
-2026-12-01T04:26:00
-12/1(火) 4:35/4:45・光4:25
-2026-12-01T04:33:00+09:00
-schedules/4|{"localtime":"2026-12-01T04:30:00","status":"enabled","command":{"address":"/api/{KEY}/lights/11/state","method":"PUT","body":{"on":true,"bri":200,"hue":7235,"sat":201,"transitiontime":3000}}}
-schedules/5|{"localtime":"2026-12-01T04:30:00","status":"enabled","command":{"address":"/api/{KEY}/lights/9/state","method":"PUT","body":{"on":true,"bri":200,"ct":250,"transitiontime":3000}}}
-schedules/6|{"localtime":"2026-12-01T05:27:00","status":"enabled","command":{"address":"/api/{KEY}/groups/1/action","method":"PUT","body":{"ct":300}}}
-schedules/7|{"localtime":"2026-12-01T04:45:00","status":"enabled","command":{"address":"/api/{KEY}/groups/81/action","method":"PUT","body":{"on":true,"bri":30,"ct":454,"transitiontime":0}}}
-schedules/8|{"localtime":"2026-12-01T04:46:00","status":"enabled","command":{"address":"/api/{KEY}/groups/81/action","method":"PUT","body":{"bri":203,"ct":250,"transitiontime":6000}}}
+2026-12-02T07:25:00+09:00,2026-12-02T07:35:00+09:00
+2026-12-02T07:15:00
+2026-12-02T07:16:00
+12/2(水) 7:25/7:35・光7:15
+2026-12-02T07:23:00+09:00
+schedules/4|{"localtime":"2026-12-02T07:20:00","status":"enabled","command":{"address":"/api/{KEY}/lights/11/state","method":"PUT","body":{"on":true,"bri":200,"hue":7235,"sat":201,"transitiontime":3000}}}
+schedules/5|{"localtime":"2026-12-02T07:20:00","status":"enabled","command":{"address":"/api/{KEY}/lights/9/state","method":"PUT","body":{"on":true,"bri":200,"ct":250,"transitiontime":3000}}}
+schedules/6|{"localtime":"2026-12-02T08:46:00","status":"enabled","command":{"address":"/api/{KEY}/groups/1/action","method":"PUT","body":{"ct":300}}}
+-
+-
