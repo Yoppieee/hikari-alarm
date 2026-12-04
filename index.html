@@ -80,6 +80,9 @@ h1{margin:0;font-size:13px;font-weight:700;letter-spacing:.32em;color:var(--embe
   font:700 17px var(--body);letter-spacing:.4em;text-indent:.4em;color:var(--night);background:var(--ember)}
 .go:active{transform:translateY(1px) scale(.995)}
 .cancel{display:block;text-align:center;text-decoration:none;color:var(--mute);font-size:12.5px;padding:6px 0;letter-spacing:.08em}
+.skip{display:block;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:13px 0;
+  font:500 14px var(--body);letter-spacing:.12em;color:var(--ink);background:var(--panel)}
+.skip:active{transform:translateY(1px) scale(.995)}
 .note{margin:0;font-size:11.5px;color:var(--faint);line-height:1.8}
 
 /* 次のアラーム(何もしなければ鳴る予定) */
@@ -146,6 +149,7 @@ button:focus-visible,#t select:focus-visible,.go:focus-visible{outline:2px solid
   </section>
 
   <a class="go" id="go" href="#">セット</a>
+  <a class="skip" id="skip" href="#">次の朝は鳴らさない</a>
   <a class="cancel" id="cancel" href="#">手動のセットを取り消して自動に戻す</a>
 </div>
 
@@ -262,6 +266,18 @@ button:focus-visible,#t select:focus-visible,.go:focus-visible{outline:2px solid
     try{ localStorage.setItem("hikari-alarm", JSON.stringify({count:state.count,gap:state.gap,time:t.value})); }catch(e){}
   }
 
+  // 次の朝は鳴らさない(2026-12-04追加):11行の指示書の形で☀️に渡す。1行目「起床(手動・なし)」、2行目は「鳴らさない期限」(その朝の12:00)
+  // ☀️は1行目に「なし」があれば、アラームを消し・ウォッチをオフ・Hueの予約を止めて manual.txt に保存。自動実行は期限までは何もしない(DESIGN.md)
+  // 対象の朝:5時前に押したらその日の朝、それ以降は翌朝
+  function renderSkip(){
+    const n = new Date(), d = new Date(n); d.setHours(12,0,0,0);
+    if(n.getHours() >= 5) d.setDate(d.getDate()+1);
+    const label = (d.getMonth()+1)+"/"+d.getDate()+"("+W[d.getDay()]+")";
+    const payload = ["起床(手動・なし)", stamp(d), "-", "-", "手動 "+label+" 鳴らさない", "-", "-", "-", "-", "-", "-"].join("\n");
+    $("skip").textContent = label+"の朝は鳴らさない";
+    $("skip").href = "shortcuts://x-callback-url/run-shortcut?name="+encodeURIComponent(SC)+"&input=text&text="+encodeURIComponent(payload);
+  }
+
   // 取り消し:☀️に「取消」だけを渡す(manual.txtを空にし、Watch起床の予定を消す。アラームは次の自動実行で入れ替わる)
   $("cancel").href = "shortcuts://x-callback-url/run-shortcut?name="+encodeURIComponent(SC)+"&input=text&text="+encodeURIComponent("取消");
 
@@ -310,7 +326,7 @@ button:focus-visible,#t select:focus-visible,.go:focus-visible{outline:2px solid
   $("cnt").addEventListener("click", e => { const b=e.target.closest("button"); if(b){ state.count=+b.dataset.v; render(); }});
   $("track").addEventListener("click", e => { if(e.target.closest(".mode")){ state.ippatsu = state.ippatsu ? 0 : 1; render(); }});
   $("gap").addEventListener("click", e => { const b=e.target.closest("button"); if(b && !b.disabled){ state.gap=+b.dataset.v; render(); }});
-  document.addEventListener("visibilitychange", () => { if(!document.hidden){ autoDay(); render(); showNext(); loadWx(); } });
+  document.addEventListener("visibilitychange", () => { if(!document.hidden){ autoDay(); render(); renderSkip(); showNext(); loadWx(); } });
 
   // ショートカットから戻ってきたときの結果表示
   function showResult(){
@@ -337,7 +353,7 @@ button:focus-visible,#t select:focus-visible,.go:focus-visible{outline:2px solid
     setTimeout(() => { box.hidden = true; }, 15000);
   }
 
-  autoDay(); render(); showResult(); showNext(); loadWx();
+  autoDay(); render(); renderSkip(); showResult(); showNext(); loadWx();
 })();
 </script>
 </body>
