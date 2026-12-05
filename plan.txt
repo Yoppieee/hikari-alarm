@@ -1,11 +1,11 @@
 起床(自動)
-2026-12-05T09:00:00+09:00,2026-12-05T09:10:00+09:00
-2026-12-05T08:50:00
-2026-12-05T08:51:00
-12/5(土) 9:00/9:10・光8:50
-2026-12-05T08:58:00+09:00
-schedules/4|{"localtime":"2026-12-05T08:55:00","status":"enabled","command":{"address":"/api/{KEY}/lights/11/state","method":"PUT","body":{"on":true,"bri":200,"hue":7235,"sat":201,"transitiontime":3000}}}
-schedules/5|{"localtime":"2026-12-05T08:55:00","status":"enabled","command":{"address":"/api/{KEY}/lights/9/state","method":"PUT","body":{"on":true,"bri":200,"ct":250,"transitiontime":3000}}}
-schedules/6|{"localtime":"2026-12-05T13:20:00","status":"enabled","command":{"address":"/api/{KEY}/groups/1/action","method":"PUT","body":{"ct":300}}}
+2026-12-06T09:00:00+09:00,2026-12-06T09:10:00+09:00
+2026-12-06T08:50:00
+2026-12-06T08:51:00
+12/6(日) 9:00/9:10・光8:50
+2026-12-06T08:58:00+09:00
+schedules/4|{"localtime":"2026-12-06T08:55:00","status":"enabled","command":{"address":"/api/{KEY}/lights/11/state","method":"PUT","body":{"on":true,"bri":200,"hue":42216,"sat":188,"transitiontime":3000}}}
+schedules/5|{"localtime":"2026-12-06T08:55:00","status":"enabled","command":{"address":"/api/{KEY}/lights/9/state","method":"PUT","body":{"on":true,"bri":200,"ct":250,"transitiontime":3000}}}
+-
 -
 -
