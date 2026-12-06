@@ -191,7 +191,7 @@ button:focus-visible,#t select:focus-visible,.go:focus-visible{outline:2px solid
     return new Date((transit - w/360 - 2440587.5)*86400000);
   }
 
-  // weather.txt:1行1日「YYYY-MM-DD,天気,服装」(天気=晴れ/曇り/雨/雪、服装=厚手/一枚多く/いつも通り/一枚減らす/薄着、不明は -)
+  // weather.txt:1行1日「YYYY-MM-DD,天気,服装」(天気=晴れ/曇り/雨/折りたたみ/雪。雨=長い傘、折りたたみ=折りたたみ傘、服装=厚手/一枚多く/いつも通り/一枚減らす/薄着、不明は -)
   let WX = {};
   function wxFor(d){ const k = d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); return WX[k] || null; }
   async function loadWx(){
@@ -241,7 +241,7 @@ button:focus-visible,#t select:focus-visible,.go:focus-visible{outline:2px solid
       const liv2 = new Date(b); liv2.setMinutes(liv2.getMinutes()+11);
       const dark = liv1 < sunriseTokyo(liv1.getFullYear(), liv1.getMonth(), liv1.getDate());
       const wx = wxFor(b);
-      const WXB = {"晴れ":{on:true,bri:200,hue:7235,sat:201}, "曇り":{on:true,bri:200,ct:250}, "雨":{on:true,bri:200,hue:42216,sat:188}, "雪":{on:true,bri:200,hue:57249,sat:123}};
+      const WXB = {"晴れ":{on:true,bri:200,hue:7235,sat:201}, "曇り":{on:true,bri:200,ct:250}, "雨":{on:true,bri:200,hue:42216,sat:188}, "折りたたみ":{on:true,bri:200,hue:35500,sat:150}, "雪":{on:true,bri:200,hue:57249,sat:123}};
       const CLB = {"厚手":{on:true,bri:200,hue:49552,sat:217}, "一枚多く":{on:true,bri:200,hue:49580,sat:111}, "いつも通り":{on:true,bri:200,ct:250}, "一枚減らす":{on:true,bri:200,hue:9644,sat:172}, "薄着":{on:true,bri:200,hue:6028,sat:222}};
       const wb = wx && WXB[wx[0]], cb = wx && CLB[wx[1]];
       const back = new Date(b); back.setMinutes(back.getMinutes()+60);
