@@ -1,11 +1,11 @@
 起床(自動)
-2027-01-02T09:00:00+09:00,2027-01-02T09:10:00+09:00
-2027-01-02T08:50:00
-2027-01-02T08:51:00
-1/2(土) 9:00/9:10・光8:50
-2027-01-02T08:58:00+09:00
-schedules/4|{"localtime":"2027-01-02T08:55:00","status":"enabled","command":{"address":"/api/{KEY}/lights/11/state","method":"PUT","body":{"on":true,"bri":200,"hue":57249,"sat":123,"transitiontime":3000}}}
-schedules/5|{"localtime":"2027-01-02T08:55:00","status":"enabled","command":{"address":"/api/{KEY}/lights/9/state","method":"PUT","body":{"on":true,"bri":200,"hue":49580,"sat":111,"transitiontime":3000}}}
-schedules/6|{"localtime":"2027-01-02T10:40:00","status":"enabled","command":{"address":"/api/{KEY}/groups/1/action","method":"PUT","body":{"ct":300}}}
+2027-01-03T09:00:00+09:00,2027-01-03T09:10:00+09:00
+2027-01-03T08:50:00
+2027-01-03T08:51:00
+1/3(日) 9:00/9:10・光8:50
+2027-01-03T08:58:00+09:00
+schedules/4|{"localtime":"2027-01-03T08:55:00","status":"enabled","command":{"address":"/api/{KEY}/lights/11/state","method":"PUT","body":{"on":true,"bri":200,"hue":57249,"sat":123,"transitiontime":3000}}}
+schedules/5|{"localtime":"2027-01-03T08:55:00","status":"enabled","command":{"address":"/api/{KEY}/lights/9/state","method":"PUT","body":{"on":true,"bri":200,"hue":49580,"sat":111,"transitiontime":3000}}}
+schedules/6|{"localtime":"2027-01-03T10:00:00","status":"enabled","command":{"address":"/api/{KEY}/groups/1/action","method":"PUT","body":{"ct":300}}}
 -
 -
